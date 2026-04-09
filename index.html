@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFO Careers Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0f172a;color:#fff;}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;position:sticky;top:0;z-index:1000;background:#111827;box-shadow:0 5px 20px rgba(0,0,0,0.6);}
+header img{height:55px;}
+header a{text-decoration:none;color:#fff;background:#fbbf24;padding:12px 25px;border-radius:10px;font-weight:700;transition:0.3s;}
+header a:hover{transform:scale(1.05);box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+.hero{text-align:center;padding:120px 20px;background:linear-gradient(135deg,#fbbf24,#1f2937);color:#000;}
+.hero h1{font-size:48px;margin-bottom:20px;text-shadow:2px 2px #00000033;}
+.hero p{margin-bottom:20px;font-size:18px;}
+.timer,.live{font-weight:bold;margin:10px 0;}
+.btn{display:inline-block;padding:12px 25px;margin:10px;background:#fbbf24;color:#000;border-radius:10px;text-decoration:none;font-weight:700;transition:0.3s;}
+.btn:hover{transform:scale(1.08);box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;padding:60px 20px;}
+.card{background:#1f2937;padding:30px;border-radius:20px;width:280px;transition:transform 0.3s, box-shadow 0.3s;box-shadow:0 5px 20px rgba(0,0,0,0.5);position:relative;text-align:center;}
+.card:hover{transform:translateY(-15px);box-shadow:0 15px 30px rgba(0,0,0,0.6);}
+.card img{height:60px;margin-bottom:15px;}
+.best::after{content:"Best Seller";position:absolute;top:-12px;right:-12px;background:#fbbf24;color:#000;padding:5px 12px;border-radius:12px;font-weight:700;font-size:12px;}
+.email-box{margin-top:20px;}
+.email-box input{padding:12px;border:none;border-radius:8px;width:220px;}
+.email-box button{padding:12px 18px;background:#000;color:#fbbf24;border:none;border-radius:8px;cursor:pointer;margin-left:5px;transition:0.3s;}
+.email-box button:hover{transform:scale(1.05);}
+.testimonials{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:40px 20px;}
+.testimonial{background:#1f2937;padding:20px;border-radius:15px;width:260px;box-shadow:0 5px 15px rgba(0,0,0,0.5);text-align:center;transition:0.3s;}
+.testimonial:hover{transform:translateY(-10px);}
+.testimonial img{height:50px;width:50px;border-radius:50%;margin-bottom:10px;}
+footer{text-align:center;padding:25px;background:#111827;font-size:14px;}
+</style>
+</head>
+<body>
+
+<header>
+<img src="https://i.ibb.co/2tPQJmB/FIFO-Hub-Logo.png" alt="FIFO Careers Hub Logo">
+<a href="https://t.me/fifoinsider">Contact</a>
+</header>
+
+<section class="hero">
+<h1>Secure Your FIFO Job in Australia</h1>
+<p>Join hundreds getting high-paying mining & offshore jobs</p>
+<div class="timer" id="timer">⏳ Loading timer...</div>
+<div class="live" id="liveUsers">👥 Loading viewers...</div>
+<a href="https://t.me/fifoinsider" class="btn">Start Now</a>
+<div class="email-box">
+<input type="email" placeholder="Enter your email">
+<button>Get Info</button>
+</div>
+</section>
+
+<section class="cards">
+<div class="card">
+<img src="https://i.ibb.co/7VtXyzt/starter-icon.png" alt="Starter">
+<h3>Starter</h3>
+<h2>$97</h2>
+<div id="paypal-button-starter"></div>
+</div>
+
+<div class="card best">
+<img src="https://i.ibb.co/x6j3L6V/pro-icon.png" alt="Pro">
+<h3>Pro ⭐</h3>
+<h2>$197</h2>
+<div id="paypal-button-pro"></div>
+</div>
+
+<div class="card">
+<img src="https://i.ibb.co/Z2Crn3v/premium-icon.png" alt="Premium">
+<h3>Premium</h3>
+<h2>$597</h2>
+<div id="paypal-button-premium"></div>
+</div>
+</section>
+
+<section class="testimonials">
+<div class="testimonial">
+<img src="https://i.ibb.co/Y2f0mNk/user1.png" alt="User1">
+<p>"Got my FIFO job in 3 weeks. Process was smooth!"</p>
+</div>
+<div class="testimonial">
+<img src="https://i.ibb.co/Y2f0mNk/user2.png" alt="User2">
+<p>"Professional and reliable guidance. Worth it."</p>
+</div>
+<div class="testimonial">
+<img src="https://i.ibb.co/Y2f0mNk/user3.png" alt="User3">
+<p>"Now earning offshore thanks to this service."</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 FIFO Careers Hub</p>
+</footer>
+
+<script src="https://www.paypal.com/sdk/js?client-id=.AR2u4_dLEcmLYW6F_HpV23lw68RCm7D_b9G7iJbf4YvuOL9IuQYPdkAhkDTjL2HMv3IwiPDbjIMZgbSD&currency=USD"></script>
+<script>
+// Starter $97
+paypal.Buttons({
+  style:{color:'blue',shape:'rect',label:'pay'},
+  createOrder:function(data,actions){return actions.order.create({purchase_units:[{amount:{value:'97'}}]});},
+  onApprove:function(data,actions){return actions.order.capture().then(function(details){alert('Starter Package purchased by ' + details.payer.name.given_name);});}
+}).render('#paypal-button-starter');
+
+// Pro $197
+paypal.Buttons({
+  style:{color:'blue',shape:'rect',label:'pay'},
+  createOrder:function(data,actions){return actions.order.create({purchase_units:[{amount:{value:'197'}}]});},
+  onApprove:function(data,actions){return actions.order.capture().then(function(details){alert('Pro Package purchased by ' + details.payer.name.given_name);});}
+}).render('#paypal-button-pro');
+
+// Premium $597
+paypal.Buttons({
+  style:{color:'blue',shape:'rect',label:'pay'},
+  createOrder:function(data,actions){return actions.order.create({purchase_units:[{amount:{value:'597'}}]});},
+  onApprove:function(data,actions){return actions.order.capture().then(function(details){alert('Premium Package purchased by ' + details.payer.name.given_name);});}
+}).render('#paypal-button-premium');
+
+// TIMER
+var countDownDate = new Date().getTime() + (24*60*60*1000);
+setInterval(function(){
+    var now = new Date().getTime();
+    var distance = countDownDate - now;
+    var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+    var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+    var seconds = Math.floor((distance % (1000*60))/1000);
+    document.getElementById("timer").innerHTML = "⏳ Offer ends in: " + hours + "h " + minutes + "m " + seconds + "s";
+},1000);
+
+// LIVE USERS RANDOM
+setInterval(function(){
+    var num = Math.floor(Math.random()*20)+15;
+    document.getElementById("liveUsers").innerHTML = "👥 " + num + " people viewing now";
+},3000);
+</script>
+
+</body>
+</html>
